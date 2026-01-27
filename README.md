@@ -27,6 +27,10 @@ Generate clean documentation for any GitHub repository (local or remote) from th
    yarn cli --url https://github.com/openai/openai-node --max-files 60
    ```
 5. To skip OpenAI while testing pipelines, pass `--dry-run`.
+6. Start the optional web UI (for remote URLs):
+   ```bash
+   yarn cli --serve --port 8787
+   ```
 
 ## Building for Distribution
 ```bash
@@ -44,6 +48,8 @@ Use `yarn start` or install the package globally (after `yarn build`) to expose 
 - `--max-files`, `--max-chars`, `--max-total-chars`: prompt budget controls
 - `--model`, `--temperature`: OpenAI tuning knobs
 - `--dry-run`: quick local summary without API calls
+- `--serve`: run a simple UI that accepts remote Git URLs
+- `--port`: port for the UI server (default 8787)
 
 ## Roadmap Ideas
 - Web UI with upload + download button

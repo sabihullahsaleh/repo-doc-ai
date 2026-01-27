@@ -5,6 +5,7 @@ import { DEFAULT_EXCLUDES, DEFAULT_INCLUDE, DEFAULT_MODEL, normalizeFormat, reso
 import { analyzeRepository } from './repoAnalyzer';
 import { DocumentGenerator } from './documentGenerator';
 import { writeOutput } from './outputWriter';
+import { startUiServer } from './uiServer';
 import { prepareRepository } from './repoSource';
 import { DocumentFormat } from './types';
 
@@ -26,10 +27,17 @@ async function main() {
     .option('--max-total-chars <number>', 'Overall character budget for prompts', (input) => parseInt(input, 10), 120000)
     .option('--temperature <number>', 'OpenAI temperature', (input) => parseFloat(input), 0.4)
     .option('--dry-run', 'Skip the OpenAI call and output a local summary', false)
+    .option('--serve', 'Start a simple web UI for remote URLs', false)
+    .option('--port <number>', 'Port for the UI server', (input) => parseInt(input, 10), 8787)
     .allowExcessArguments(false);
 
   program.parse(process.argv);
   const opts = program.opts();
+
+  if (opts.serve) {
+    await startUiServer({ port: ensureNumber(opts.port, 8787) });
+    return;
+  }
 
   if (!opts.path && !opts.url) {
     program.error('Please provide either --path to a local repository or --url to clone.');
